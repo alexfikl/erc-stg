@@ -78,6 +78,8 @@ ua_check basename format:
 ua format="html":
     @just ua_check erc-stg-b1-template {{ format }}
     @just ua_check erc-stg-b2-template {{ format }}
+    @just ua_check erc-stg-eligibility-extension-request-template {{ format }}
+    @just ua_check erc-stg-host-institution-letter-template {{ format }}
 
 [private]
 wcag_check basename format:
@@ -91,6 +93,8 @@ wcag format="html":
         'https://raw.githubusercontent.com/veraPDF/veraPDF-validation-profiles/refs/heads/integration/PDF_UA/WCAG-2-2-Complete-PDF20.xml'
     @just wcag_check erc-stg-b1-template {{ format }}
     @just wcag_check erc-stg-b2-template {{ format }}
+    @just wcag_check erc-stg-eligibility-extension-request-template {{ format }}
+    @just wcag_check erc-stg-host-institution-letter-template {{ format }}
 
 # }}}
 
