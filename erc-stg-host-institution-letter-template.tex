@@ -25,9 +25,6 @@
 \usepackage[hypertexnames=false,breaklinks=true]{hyperref}
 \usepackage[table]{xcolor}
 
-% better environments
-\usepackage[shortlabels]{enumitem}
-
 % better typography
 \usepackage{microtype}
 \usepackage[multiple]{footmisc}
@@ -48,7 +45,13 @@
 
 % {{{ formatting
 
+% provide fallbacks so disabling \DocumentMetadata still compiles
+\ProvideDocumentCommand \tagpdfsetup { +m } {}
+\ProvideDocumentCommand \tagstructbegin { +m } {}
+\ProvideDocumentCommand \tagstructend {} {}
+
 \hypersetup{
+    pdftitle={ERC StG Host Institution Letter},
     colorlinks=true,
     urlcolor=blue,
     citecolor=black,
@@ -64,8 +67,13 @@
 % NOTE: color used for comments
 \definecolor{ERCGray}{RGB}{140, 140, 140}
 
+% set up enumerate format
+\renewcommand{\labelenumi}{\alph{enumi})}
+\renewcommand{\labelenumii}{\roman{enumii})}
+
 \NewDocumentCommand \erccomment { m } {\textcolor{ERCGray}{#1}}
 \NewDocumentCommand \ercentry { sm } {%
+\tagpdfsetup{table/tagging=presentation}
 \noindent\begin{tabular}{@{}l}
 \textit{#2} \\[1em]
 \IfBooleanTF#1{\makebox[0.8\textwidth]{\dotfill}}{\makebox[0.4\textwidth]{\dotfill};\makebox[0.4\textwidth]{\dotfill}}
@@ -79,8 +87,10 @@
 {
 \large
 
+\tagstructbegin{tag=Title}
 \textbf{Commitment of the Host Institution for ERC Calls 2027}
-\footnotemark[1]$^{,}$\footnotemark[2]$^{,}$\footnotemark[3]
+\tagstructend
+\footnotemark[1]\textsuperscript{,}\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 }
 
 \bigskip
@@ -140,7 +150,7 @@ guidance of the principal investigator who is expected to devote:
 
 The applicant legal entity (Host Institution) commits itself to respect the
 following conditions for the principal investigator and their team:
-\begin{enumerate}[a), itemsep=-2pt]
+\begin{enumerate}\setlength{\itemsep}{-2pt}
     \item host and engage the principal investigator for the whole duration of
     the action;
 
@@ -166,7 +176,7 @@ following conditions for the principal investigator and their team:
     \item guarantee the principal investigator scientific independence, in
     particular for the:
 
-    \begin{enumerate}[i),itemsep=-5pt,partopsep=-5pt]
+    \begin{enumerate}\setlength{\itemsep}{-5pt}
         \item use of the budget to achieve the scientific objectives;
         \item authority to publish as senior author and invite as co-authors
         those who have contributed substantially to the work;
@@ -186,7 +196,7 @@ following conditions for the principal investigator and their team:
     \item support the principal investigator and provide administrative assistance,
     in particular for the:
 
-    \begin{enumerate}[i),itemsep=-5pt,partopsep=-5pt]
+    \begin{enumerate}\setlength{\itemsep}{-5pt}
         \item general management of the work and their team;
         \item scientific reporting, especially ensuring that the team members send
         their scientific results to the principal investigator;
@@ -202,7 +212,7 @@ following conditions for the principal investigator and their team:
 
     \item ensure that the principal investigator enjoys adequate:
 
-    \begin{enumerate}[i),itemsep=-5pt,partopsep=-5pt]
+    \begin{enumerate}\setlength{\itemsep}{-5pt}
         \item conditions for annual, sickness and parental leave;
         \item occupational health and safety standards;
         \item insurance under the general social security scheme, such as
@@ -257,7 +267,7 @@ following conditions for the principal investigator and their team:
 \textbf{In order to be complete, all the above mentioned items are mandatory
 and shall be included in the commitment of the Host Institution.} \\
 
-\textbf{\textcolor{red}{If the letter is digitally signed, please do NOT lock it. Locked
+\textbf{\textcolor{red!75!black}{If the letter is digitally signed, please do NOT lock it. Locked
 files cannot be uploaded to the submission portal}}
 }}
 
