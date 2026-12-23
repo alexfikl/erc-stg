@@ -159,11 +159,13 @@
 \if@nocomments
     \excludecomment{erccomment}
     \NewDocumentCommand \erchidden { +m } {\empty}
+    \NewDocumentCommand \erccommentfootnote { +m } {}
 \else
     \NewDocumentCommand \erchidden { +m } {%
         \tagstructbegin{tag=erc-stg-comment}%
         {\color{ERCGray}#1}%
         \tagstructend}
+    \NewDocumentCommand \erccommentfootnote { +m } {\footnote{#1}}
     \newenvironment{erccomment}{%
         \tagstructbegin{tag=erc-stg-comment}%
         \vspace{-0.5cm}
@@ -352,7 +354,7 @@ There is a limit of 1000 characters (spaces and line breaks included).
     \vspace*{0.9cm}
     {\centering
     \textbf{\large ERC \insertercgrantname{} Grant \ercyear}\par
-    \textbf{\Large Part B1\footnote{Instructions for completing Part B1 can be found in
+    \textbf{\Large Part B1\erccommentfootnote{Instructions for completing Part B1 can be found in
     the ``\textit{Information for Applicants to the Starting and Consolidator Grant
     \ercyear\ Calls}''. }}\par
     \erchidden{%
@@ -404,14 +406,11 @@ There is a limit of 1000 characters (spaces and line breaks included).
     \vspace*{0.65cm}
     \begin{center}
     \textbf{\Large ERC \insertercgrantname{} Grant \ercyear} \\
-    \textbf{\Large Part B2\footnotemark} \\
+    \textbf{\Large Part B2\erccommentfootnote{Instructions for completing Part B2 can be found in the
+    ''\textit{Information for Applicants to the Starting and Consolidator Grant
+    \ercyear\ Calls}``.}} \\
     \textbf{\Large \textit{(\underline{not} evaluated in Step 1)}}
     \end{center}
-
-    \footnotetext{Instructions for completing Part B2 can be found in the
-    ''\textit{Information for Applicants to the Starting and Consolidator Grant
-    \ercyear\ Calls}``.
-    }
 
     \if@draftproposal
         \linenumbers
@@ -474,7 +473,7 @@ There is a limit of 1000 characters (spaces and line breaks included).
 \centering\arraybackslash \textit{Amount (Euros)} &
 \centering\arraybackslash \textit{Period} &
 \centering\arraybackslash \textit{Role of the PI} &
-\centering\arraybackslash \textit{Relation to current ERC proposal\footnotemark[2]} \\
+\centering\arraybackslash \textit{Relation to current ERC proposal} \\
 \hline
 }{
 \end{erctable}
