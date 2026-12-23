@@ -44,7 +44,13 @@
 
 % {{{ formatting
 
+% provide fallbacks so disabling \DocumentMetadata still compiles
+\ProvideDocumentCommand \tagpdfsetup { +m } {}
+\ProvideDocumentCommand \tagstructbegin { +m } {}
+\ProvideDocumentCommand \tagstructend {} {}
+
 \hypersetup{
+    pdftitle={ERC StG Eligibility Extension Request},
     colorlinks=true,
     urlcolor=blue,
     citecolor=black,
@@ -67,16 +73,22 @@
   \setlength{\fboxrule}{1.5pt}%
   \fbox{\makebox[1ex][c]{\rule[0ex]{0pt}{1ex}#1}}%
   \endgroup}
-\NewDocumentCommand \checkbox { } {\ccbox{}}
-\NewDocumentCommand \checkedbox { } {\ccbox{\rule[0ex]{1ex}{1ex}}}
+\NewDocumentCommand \checkbox { } {%
+  \tagstructbegin{tag=Span,actualtext={unchecked}}%
+  \ccbox{}%
+  \tagstructend}
+\NewDocumentCommand \checkedbox { } {%
+  \tagstructbegin{tag=Span,actualtext={checked}}%
+  \ccbox{\rule[0ex]{1ex}{1ex}}%
+  \tagstructend}
 
 % }}}
 
 \begin{document}
 
-\begin{center}
-\textbf{ELIGIBILITY EXTENSION REQUEST}
-\end{center}
+\tagstructbegin{tag=Title}
+{\centering\textbf{ELIGIBILITY EXTENSION REQUEST}\par}
+\tagstructend
 
 \erccomment{
 \textbf{THE ELIGIBILITY CALCULATION WILL BE BASED ON THE SUCCESSFUL PHD DEFENCE DATE;
@@ -125,14 +137,18 @@ event should be listed separately]}:
 
 {
 \footnotesize
+\newlength{\tablewidth}
+\setlength{\tablewidth}{\dimexpr\textwidth - 14\tabcolsep - 8\arrayrulewidth\relax}
+
+\tagpdfsetup{table/tagging=true,table/header-rows={1}}
 \begin{tabular}{
-    |b{0.025\textwidth}
-    |b{0.11\textwidth}
-    |b{0.219\textwidth}
-    |b{0.1\textwidth}
-    |b{0.09\textwidth}
-    |b{0.165\textwidth}
-    |b{0.11\textwidth}|
+    |b{0.04\tablewidth}
+    |b{0.14\tablewidth}
+    |b{0.28\tablewidth}
+    |b{0.10\tablewidth}
+    |b{0.10\tablewidth}
+    |b{0.20\tablewidth}
+    |b{0.14\tablewidth}|
 } \hline
 \textbf{No.} &
 \textbf{Leave/Event} &
@@ -147,7 +163,7 @@ event should be listed separately]}:
 \multicolumn{5}{|l|}{\textbf{Total extension request (1 + 2 + 3 + \dots):}} &
 \multicolumn{2}{l|}{}
 \\\hline
-\end{tabular}
+\end{tabular}\par
 \erccomment{
 * not needed for a flat rate. \\
 ** if applicable, e.g.\ taking care of a sick family member.
