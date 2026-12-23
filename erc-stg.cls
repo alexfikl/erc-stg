@@ -100,7 +100,7 @@
 % custom roles
 \if@tagged
     \tagpdfsetup{
-        role/new-tag = {tag=erc-stg-comment, role=Div},
+        role/new-tag = {tag=erc-stg-comment, role=Aside},
         role/new-tag = {tag=erc-stg-cvitem, role=Div},
         role/new-tag = {tag=erc-stg-granttable, role=Div},
     }
