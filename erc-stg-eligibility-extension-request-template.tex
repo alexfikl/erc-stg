@@ -1,3 +1,20 @@
+% WARNING: Tagging/Accessible PDFs require running with LuaLaTeX. To disable
+% this functionality, delete the \DocumentMetadata command. However, it's
+% preferred to keep it if your toolchain allows it.
+
+% DocumentMetadata is required for an accessible PDF
+\DocumentMetadata{
+    lang=en-GB,
+    pdfstandard=ua-2,
+    pdfstandard=a-4f,
+    tagging=on,
+    testphase={phase-II,table,firstaid},
+    tagging-setup={
+        math/setup={mathml-AF,mathml-SE},
+        extra-modules={verbatim-mo},
+    }
+}
+
 \documentclass[12pt,a4paper]{article}
 
 % {{{ packages
@@ -10,7 +27,6 @@
 
 % better typography
 \usepackage{microtype}
-\usepackage[multiple]{footmisc}
 
 \ifPDFTeX
     \usepackage[T1]{fontenc}
@@ -68,7 +84,7 @@ PLEASE ATTACH THE REQUESTED DOCUMENTS TO PROVE YOUR PHD DEFENCE DATE AND THE DOC
 SUPPORTING YOUR EXTENSION REQUEST.}
 }
 
-In connection with my \erccomment{[call identifier: STG 2027/ COG 2027]} proposal
+In connection with my \erccomment{[call identifier: STG 2027 / COG 2027]} proposal
 acronym \erccomment{[indicate acronym]}, I am requesting an extension of the eligibility
 window period due to:
 
